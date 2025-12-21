@@ -1,0 +1,62 @@
+# Core dependencies
+python>=3.9
+
+# Data collection and processing
+arxiv==2.1.0
+requests>=2.31.0
+tqdm>=4.66.0
+
+# NLP and text processing
+spacy>=3.7.0
+nltk>=3.8.1
+
+# Transformers and models
+transformers>=4.36.0
+torch>=2.1.0
+sentence-transformers>=2.2.2
+
+# For SciBERT specifically
+# No additional install needed - loaded via transformers
+
+# Data manipulation
+pandas>=2.1.0
+numpy>=1.24.0
+scipy>=1.11.0
+
+# Visualization
+matplotlib>=3.8.0
+seaborn>=0.13.0
+plotly>=5.18.0
+
+# Configuration
+pyyaml>=6.0.1
+
+# JSON handling (built-in, but listing for completeness)
+# json - standard library
+
+# File handling
+pathlib  # standard library in Python 3.4+
+
+# Type hints
+typing-extensions>=4.8.0
+
+# Optional: For Jupyter notebooks
+jupyter>=1.0.0
+ipykernel>=6.26.0
+
+# Optional: For model fine-tuning (if implementing H4 fully)
+accelerate>=0.25.0
+peft>=0.7.0
+bitsandbytes>=0.41.0  # For 8-bit quantization
+
+# Optional: For better progress bars
+rich>=13.7.0
+
+# Testing (optional but recommended)
+pytest>=7.4.0
+pytest-cov>=4.1.0
+
+# Code quality (optional)
+black>=23.12.0
+flake8>=7.0.0
+mypy>=1.7.0
