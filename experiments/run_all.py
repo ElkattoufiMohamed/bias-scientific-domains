@@ -11,6 +11,11 @@ import seaborn as sns
 from dataclasses import dataclass
 import pandas as pd
 
+# Ensure project root is on the import path when running as a script
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
 # Import our custom modules (assuming they're in the same package)
 from data.arxiv_data_collection import ArxivDataCollector
 from pipeline.representation_bias import RepresentationBiasDetector
