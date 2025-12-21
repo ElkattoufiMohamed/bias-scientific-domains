@@ -4,7 +4,6 @@ This is MY ORIGINAL CONTRIBUTION: Testing the paper's methods on scientific doma
 """
 
 import json
-import sys
 from pathlib import Path
 from typing import Dict, List, Tuple
 import matplotlib.pyplot as plt
