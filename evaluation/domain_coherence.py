@@ -22,22 +22,29 @@ class DomainCoherenceEvaluator:
     Higher scores = better preservation of scientific terminology and concepts
     """
     
-    def __init__(self, model_name: str = "allenai/scibert_scivocab_uncased"):
+    def __init__(self, model_name: str = "allenai/scibert_scivocab_uncased", load_model: bool = True):
         """
         Initialize with domain-specific BERT model
         
         Args:
             model_name: HuggingFace model identifier (default: SciBERT for scientific text)
+            load_model: Set False to skip loading large weights (uses token overlap instead)
         """
-        print(f"Loading {model_name}...")
-        self.tokenizer = AutoTokenizer.from_pretrained(model_name)
-        self.model = AutoModel.from_pretrained(model_name)
-        self.model.eval()
-        
-        # Move to GPU if available
-        self.device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
-        self.model.to(self.device)
-        print(f"Model loaded on {self.device}")
+        self.load_model = load_model
+        if load_model:
+            print(f"Loading {model_name}...")
+            self.tokenizer = AutoTokenizer.from_pretrained(model_name)
+            self.model = AutoModel.from_pretrained(model_name)
+            self.model.eval()
+            
+            # Move to GPU if available
+            self.device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+            self.model.to(self.device)
+            print(f"Model loaded on {self.device}")
+        else:
+            self.tokenizer = None
+            self.model = None
+            self.device = torch.device('cpu')
     
     def get_sentence_embedding(self, text: str) -> np.ndarray:
         """
@@ -49,19 +56,28 @@ class DomainCoherenceEvaluator:
         Returns:
             768-dimensional embedding vector
         """
-        # Tokenize
-        inputs = self.tokenizer(text, return_tensors='pt', 
-                               truncation=True, max_length=512,
-                               padding=True)
+        if not self.load_model:
+            # Fallback: simple bag-of-words vector using token hashing
+            tokens = text.lower().split()
+            vec = np.zeros(128)
+            for tok in tokens:
+                vec[hash(tok) % 128] += 1
+            norm = np.linalg.norm(vec)
+            return vec / norm if norm else vec
+
+        inputs = self.tokenizer(
+            text,
+            return_tensors='pt',
+            truncation=True,
+            max_length=512,
+            padding=True
+        )
         inputs = {k: v.to(self.device) for k, v in inputs.items()}
         
-        # Get embeddings
         with torch.no_grad():
             outputs = self.model(**inputs)
         
-        # Use [CLS] token embedding as sentence representation
         embedding = outputs.last_hidden_state[:, 0, :].cpu().numpy()[0]
-        
         return embedding
     
     def compute_semantic_similarity(self, text1: str, text2: str) -> float:
