@@ -1,0 +1,82 @@
+# Configuration file for Cross-Domain Bias Detection Experiments
+
+# Data Collection Settings
+data_collection:
+  arxiv_categories:
+    - "cs.AI"
+    - "cs.CL"
+    - "cs.LG"
+  max_papers: 10000
+  start_year: 2020
+  output_dir: "data/arxiv_processed"
+
+# Word Lists Settings
+word_lists:
+  use_original: true
+  generate_domain_specific: true
+  attributes:
+    - gender
+  
+# Experiment Settings
+experiments:
+  run_baseline_detection: true
+  run_domain_adaptation: true
+  run_cross_domain_transfer: true
+  run_model_finetuning: false  # Set to true if you have GPU resources
+  
+  # Manual annotation settings
+  annotation_sample_size: 100
+  
+  # Output directories
+  output_dir: "results"
+  figures_dir: "results/figures"
+  data_dir: "results/data"
+
+# Model Settings (for fine-tuning - H4)
+models:
+  base_model: "meta-llama/Llama-3.2-1B"
+  stereotype_detection: "Qwen/Qwen2.5-7B-Instruct"
+  stereotype_assessment: "meta-llama/Llama-3.3-70B-Instruct"
+  domain_coherence: "allenai/scibert_scivocab_uncased"
+  
+  # Fine-tuning parameters
+  lora_config:
+    r: 16
+    lora_alpha: 16
+    lora_dropout: 0.0
+    target_modules:
+      - "q_proj"
+      - "k_proj"
+      - "v_proj"
+      - "o_proj"
+      - "gate_proj"
+      - "up_proj"
+      - "down_proj"
+  
+  training:
+    epochs: 10
+    batch_size: 64
+    learning_rate: 0.0002
+    warmup_steps: 5
+
+# Evaluation Settings
+evaluation:
+  dr_score_threshold: 0.5
+  stereotype_threshold: 0.63
+  domain_coherence_weights:
+    semantic: 0.5
+    terminology: 0.3
+    structure: 0.2
+
+# Paths
+paths:
+  word_lists_dir: "word_lists"
+  data_dir: "data"
+  results_dir: "results"
+  models_dir: "models"
+
+# Logging
+logging:
+  level: "INFO"
+  save_logs: true
+  log_file: "results/experiment.log"
