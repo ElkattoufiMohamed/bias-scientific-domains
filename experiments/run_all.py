@@ -422,24 +422,24 @@ class CrossDomainExperiment:
             findings_text = f"""
         KEY FINDINGS (MY ORIGINAL CONTRIBUTION):
         
-        ✅ H1: Scientific literature shows {male_delta:.1f}% higher male representation than web text
+        H1: Scientific literature shows {male_delta:.1f}% higher male representation than web text
         
-        ✅ H4: GC-CDA preserves domain meaning {coherence_ratio:.1f}× better than Base CDA in scientific contexts
+        H4: GC-CDA preserves domain meaning {coherence_ratio:.1f}× better than Base CDA in scientific contexts
         
-        🔬 NOVEL METRIC: Domain Coherence Score effectively measures semantic preservation
+        NOVEL METRIC: Domain Coherence Score effectively measures semantic preservation
            - Semantic Similarity: {self.results['cda']['gc_cda']['semantic_similarity']:.2%} retention
            - Terminology Preservation: {self.results['cda']['gc_cda']['terminology_preservation']:.2%} of technical terms maintained
            - Overall Coherence: {self.results['cda']['gc_cda']['domain_coherence_score']:.3f} (baseline: {self.results['cda']['base_cda']['domain_coherence_score']:.3f})
         
-        💡 INSIGHT: Bias detection pipelines require domain adaptation for specialized contexts
+        INSIGHT: Bias detection pipelines require domain adaptation for specialized contexts
         """
         else:
             findings_text = f"""
         KEY FINDINGS (MY ORIGINAL CONTRIBUTION):
         
-        ✅ H1: Scientific literature shows {male_delta:.1f}% higher male representation than web text
+        H1: Scientific literature shows {male_delta:.1f}% higher male representation than web text
         
-        💡 INSIGHT: Bias detection pipelines require domain adaptation for specialized contexts
+        INSIGHT: Bias detection pipelines require domain adaptation for specialized contexts
         """
         
         ax6.text(0.05, 0.5, findings_text, fontsize=11, family='monospace',
